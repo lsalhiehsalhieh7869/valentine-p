@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد حب 💖</title>
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    max-width: 600px;
+    z-index: 1;
+    position: relative;
+}
+h1 { font-size: 2em; margin-bottom: 20px; }
+button {
+    font-size: 1.2em;
+    padding: 15px 30px;
+    margin: 20px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+#loveMessage {
+    display: none;
+    margin-top: 20px;
+    text-align: right;
+    font-size: 1.1em;
+    line-height: 1.6em;
+    color: #333;
+    background: #ffe6f0;
+    padding: 20px;
+    border-radius: 15px;
+    white-space: pre-wrap;
+}
+img { max-width: 100%; border-radius: 20px; margin-top: 20px; display: none; }
+.heart {
+    position: absolute;
+    font-size: 24px;
+    color: #ff4d6d;
+    animation: float 3s linear forwards;
+    pointer-events: none;
+}
+@keyframes float {
+    0% {transform: translateY(0) scale(1);}
+    50% {transform: translateY(-100px) scale(1.2);}
+    100% {transform: translateY(-200px) scale(0);}
+}
+#giftHint {
+    display: none;
+    margin-top: 15px;
+    font-size: 1em;
+    color: #555;
+    opacity: 0.8;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+#surpriseText {
+    display: none;
+    margin-top: 20px;
+    font-size: 1.2em;
+    color: #d93b76;
+    font-weight: bold;
+    animation: pop 0.5s ease forwards;
+}
+@keyframes pop { 0% {transform: scale(0);} 100% {transform: scale(1);} }
+</style>
+</head>
+<body>
+
+<div class="container" id="loveContainer">
+
+    <!-- صفحة بتحبني -->
+    <div id="loveQuestion">
+        <h1>بتحبني؟ 💖</h1>
+        <button id="yesLove">نعم 💕</button>
+        <button id="noLove">لا 😢</button>
+    </div>
+
+    <!-- صفحة اختيار رسالة أو هدية -->
+    <div id="choiceContainer" style="display:none;">
+        <h1>عيد حب  بعرف انه مافي عيد حب لانه انا كل ايامي معك حب و سعادة و هنا يا هني العيشة 💖</h1>
+        <button class="choiceBtn" id="msgChoice">أريد الرسالة ✉️</button>
+        <button class="choiceBtn" id="giftChoice">أريد الهدية 🎁</button>
+    </div>
+
+    <!-- رسالة الحب -->
+    <div id="loveMessage"></div>
+    <img id="loveImage" src="https://i.pinimg.com/originals/48/7f/2e/487f2e237b65a3f41b9d6deed69d3f93.jpg" alt="حب">
+    <div id="giftHint">حابب تعرف وين هديتك؟ 🤫✨</div>
+    <div id="surpriseText">🎉 اطلع تحت التخت! 🎁</div>
+
+</div>
+
+<!-- الأصوات -->
+<audio id="loveAudio" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+<audio id="popSound">
+    <source src="https://www.soundjay.com/button/sounds/button-16.mp3" type="audio/mpeg">
+</audio>
+<audio id="suspenseSound">
+    <source src="https://www.soundjay.com/misc/sounds/suspense-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const yesLove = document.getElementById('yesLove');
+const noLove = document.getElementById('noLove');
+const loveQuestion = document.getElementById('loveQuestion');
+const choiceContainer = document.getElementById('choiceContainer');
+const msgChoice = document.getElementById('msgChoice');
+const giftChoice = document.getElementById('giftChoice');
+const loveMessage = document.getElementById('loveMessage');
+const loveImage = document.getElementById('loveImage');
+const loveAudio = document.getElementById('loveAudio');
+const popSound = document.getElementById('popSound');
+const giftHint = document.getElementById('giftHint');
+const surpriseText = document.getElementById('surpriseText');
+const suspenseSound = document.getElementById('suspenseSound');
+
+let yesSize = 1;
+
+// زر لا يهرب
+noLove.addEventListener('mouseover', () => {
+    const x = Math.random() * (window.innerWidth - noLove.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noLove.offsetHeight);
+    noLove.style.position = 'absolute';
+    noLove.style.left = x + 'px';
+    noLove.style.top = y + 'px';
+});
+
+// زر نعم يكبر تدريجياً
+yesLove.addEventListener('click', () => {
+    yesSize += 0.2;
+    yesLove.style.transform = `scale(${yesSize})`;
+    if(yesSize >= 2.2){ // بعد الضغط كافي
+        loveQuestion.style.display='none';
+        choiceContainer.style.display='block';
+    }
+});
+
+// نص رسالة الحب
+const messageText = `حبيبي، روحي، بابا، أميري، سلطان قلبي، وليف الروح، رفيق الدرب، شريك الحياة والدراسة والسفر والعمر
+محمد شاهر أبو الخير ابن قلبي 💖
+
+أنا أحبك إلى الأبد، ولن أتخلى عنك مهما حدث.
+أنت مصدر سعادتي وفرحتي، وكل لحظة معك هي حلم جميل تحقق في حياتي.
+كل تفاصيلك أحبها، من ابتسامتك إلى طريقتك في الكلام، وكل الأشياء الصغيرة التي تجعلك أنت فقط.
+أعدك بأن أكون دائماً بجانبك، نضحك، نبكي، نحلم ونبني مستقبلنا سوياً، ونواجه العالم بكل حبنا معاً.
+حبي لك لا حدود له، وكل يوم يزداد أكثر.
+❤️💖💫
+
+ق/ك 29-8-2022`;
+
+// اختيار الهدية قبل الرسالة
+giftChoice.addEventListener('click', () => {
+    alert('أوه 😅، اختار الرسالة أولاً!');
+});
+
+// اختيار الرسالة
+msgChoice.addEventListener('click', () => {
+    choiceContainer.style.display='none';
+    loveImage.style.display='block';
+    loveMessage.style.display='block';
+
+    loveAudio.volume = 0.1;
+    loveAudio.play();
+    let vol = 0.1;
+    const fade = setInterval(() => { if(vol<1){ vol+=0.01; loveAudio.volume=vol;} else {clearInterval(fade);} },200);
+
+    let i=0;
+    function typeWriter(){
+        if(i<messageText.length){
+            loveMessage.innerHTML+=messageText.charAt(i);
+            i++;
+            setTimeout(typeWriter,40);
+            if(i===messageText.length){ giftHint.style.display='block'; }
+        }
+    }
+    typeWriter();
+
+    setInterval(()=>{
+        const heart = document.createElement('div');
+        heart.className='heart';
+        heart.style.left=Math.random()*window.innerWidth+'px';
+        heart.style.fontSize=20+Math.random()*20+'px';
+        heart.innerHTML='❤️';
+        document.body.appendChild(heart);
+        popSound.currentTime=0; popSound.play();
+        setTimeout(()=>heart.remove(),3000);
+    },300);
+});
+
+// نص حابب تعرف وين هديتك؟
+giftHint.addEventListener('click', () => {
+    suspenseSound.play();
+    setTimeout(()=>{ surpriseText.style.display='block'; }, 1500);
+});
+</script>
+</body>
+</html>
+
+
